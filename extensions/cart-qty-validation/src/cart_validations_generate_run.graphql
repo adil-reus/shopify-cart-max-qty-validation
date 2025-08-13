@@ -1,0 +1,16 @@
+query CartValidationsGenerateRunInput {
+  cart {
+    lines {
+      quantity
+      merchandise {
+        ... on ProductVariant {
+          product {
+            metafield(namespace: "custom", key: "max_qty") {
+              value
+            }
+          }
+        }
+      }
+    }
+  }
+}
