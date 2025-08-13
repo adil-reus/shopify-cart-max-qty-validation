@@ -12,6 +12,10 @@ Shopify apps are built on a variety of Shopify tools to create a great merchant 
 
 This app template does little more than install the CLI and scaffold a repository.
 
+## About this example
+
+This repository demonstrates using Shopify Functions for Cart and Checkout Validation. It enforces a per-product maximum quantity during cart/checkout, reading the limit from a product metafield `custom.max_qty`.
+
 ## Getting started
 
 ### Requirements
@@ -69,6 +73,16 @@ pnpm run dev
 ```
 
 Open the URL generated in your console. Once you grant permission to the app, you can start development (such as generating extensions).
+
+## Product metafield requirement
+
+Make sure to create a product metafield that this example uses to enforce a per-product max quantity:
+
+- Namespace: `custom`
+- Key: `max_qty`
+- Type: Integer/number
+
+Create it in the Shopify Admin: Settings → Custom data → Products → Add definition. Then open a product and set a value for `custom.max_qty` (for example, 2). The cart validation function will block checkout if a cart line exceeds this value.
 
 ## Developer resources
 
